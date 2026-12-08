@@ -1,0 +1,6 @@
+- Fixed `normalize_city()` to lowercase input before checking `CITY_ALIASES` so `"Bangalore"` maps to `"Bengaluru"`.
+- Fixed `min_years()` to pick the lowest number (`nums[0]`) instead of `nums[-1]` so `"0-2 yrs"` and `"1-3 years"` qualify as fresher roles.
+- Updated `dedupe()` to normalize casing/whitespace and strip URL query params like `?utm_source=feed`.
+- Added `search()` sorted newest-first by `posted_on`, exposed via FastAPI `GET /jobs`.
+- Built a mobile-first `index.html` with city/role filters connected to `/jobs` (with static JSON fallback).
+- Left `tests/test_feed.py` untouched and skipped a database since the 325-item dataset fits cleanly in memory.
